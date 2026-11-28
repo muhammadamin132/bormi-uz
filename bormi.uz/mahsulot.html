@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahsulot — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mahsulot.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn" title="Sevimlilar">♡</a>
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+        <a href="royxatdan-otish.html" class="btn btn--primary">Ro'yxatdan o'tish</a>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NON (breadcrumb) -->
+  <div class="container breadcrumb" id="breadcrumb">
+    <a href="index.html">Bosh sahifa</a>
+    <span>›</span>
+    <a href="qidiruv.html">Mahsulotlar</a>
+    <span>›</span>
+    <span id="breadcrumbNom">...</span>
+  </div>
+
+  <!-- ASOSIY QISM -->
+  <main class="container product-page" id="productPage">
+
+    <!-- CHAP: RASM -->
+    <section class="product-gallery">
+      <div class="product-gallery__main" id="mainImage">📱</div>
+      <div class="product-gallery__thumbs" id="thumbs"></div>
+    </section>
+
+    <!-- O'NG: MA'LUMOT -->
+    <section class="product-info">
+      <h1 class="product-info__title" id="productTitle">Yuklanmoqda...</h1>
+
+      <div class="product-info__price" id="productPrice">—</div>
+
+      <div class="product-info__meta">
+        <span class="meta-item" id="productShahar">📍 —</span>
+        <span class="meta-item" id="productKategoriya">🏷️ —</span>
+      </div>
+
+      <div class="product-info__actions">
+        <button class="btn btn--primary btn--lg" id="btnBoglanish">📞 Do'kon bilan bog'lanish</button>
+        <button class="btn btn--ghost btn--lg" id="btnSevimli">♡ Sevimlilarga</button>
+      </div>
+
+      <!-- DO'KON KARTOCHKASI -->
+      <a href="#" class="shop-card" id="shopCard">
+        <div class="shop-card__logo" id="shopLogo">D</div>
+        <div class="shop-card__body">
+          <div class="shop-card__name" id="shopName">Do'kon</div>
+          <div class="shop-card__meta" id="shopMeta">—</div>
+        </div>
+        <span class="shop-card__arrow">→</span>
+      </a>
+
+      <!-- TAVSIF -->
+      <div class="product-desc">
+        <h3>Tavsif</h3>
+        <p id="productDesc">—</p>
+      </div>
+
+      <!-- XUSUSIYATLAR -->
+      <div class="product-specs">
+        <h3>Xususiyatlar</h3>
+        <table id="specsTable"></table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- O'XSHASH MAHSULOTLAR -->
+  <section class="section container">
+    <div class="section__head">
+      <h2>O'xshash mahsulotlar</h2>
+      <a href="qidiruv.html" class="link">Barchasi →</a>
+    </div>
+    <div class="products" id="similarProducts"></div>
+  </section>
+
+  <!-- BOG'LANISH MODAL -->
+  <div class="modal" id="contactModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box">
+      <button class="modal__close" data-close>✕</button>
+      <h3>Do'kon bilan bog'lanish</h3>
+      <p class="modal__shop" id="modalShopName">—</p>
+      <div class="modal__actions">
+        <a href="#" class="btn btn--primary btn--lg" id="modalPhone">📞 Qo'ng'iroq qilish</a>
+        <a href="#" class="btn btn--ghost btn--lg" id="modalTelegram" target="_blank">✈️ Telegram</a>
+      </div>
+      <p class="modal__note">BorMi.uz to'lovni amalga oshirmaydi. Xarid to'g'ridan-to'g'ri do'kon bilan.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/mahsulot.js"></script>
+</body>
+</html>

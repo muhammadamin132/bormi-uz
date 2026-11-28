@@ -1,0 +1,172 @@
+/* ===== SARLAVHA ===== */
+.page-hero {
+  background:
+    radial-gradient(900px 300px at 50% -10%, rgba(37,99,235,.10), transparent 70%),
+    var(--bg-soft);
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.page-hero h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 8px;
+}
+.page-hero p { color: var(--muted); font-size: 16px; }
+
+/* ===== ASOSIY ===== */
+.dokonlar-page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  padding: 32px 20px 56px;
+  align-items: start;
+}
+
+/* ===== FILTRLAR ===== */
+.dokon-filters {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+}
+.dokon-filters__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.dokon-filters__head h2 { font-size: 17px; font-weight: 700; }
+.dokon-filters__reset {
+  background: none; border: none;
+  color: var(--primary); font-size: 13px;
+  font-weight: 600; cursor: pointer;
+}
+.dokon-filters__reset:hover { text-decoration: underline; }
+
+.filter { padding: 16px 0; border-top: 1px solid var(--border); }
+.filter:first-of-type { border-top: none; padding-top: 0; }
+.filter h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+.filter__options { display: flex; flex-direction: column; gap: 8px; }
+.filter__option {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--text); cursor: pointer;
+}
+.filter__option input { accent-color: var(--primary); }
+.filter__option span { flex: 1; }
+.filter__option small { color: var(--muted); font-size: 12px; }
+
+/* ===== TOOLBAR ===== */
+.dokonlar-toolbar {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 18px; flex-wrap: wrap;
+}
+.dokonlar-count { color: var(--muted); font-size: 14px; flex: 1; }
+.filters__toggle {
+  display: none;
+  padding: 8px 14px; border: 1px solid var(--border);
+  background: #fff; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.sort { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.sort label { color: var(--muted); }
+.sort select {
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 14px;
+  background: #fff; cursor: pointer; outline: none;
+}
+.sort select:focus { border-color: var(--primary); }
+
+/* ===== DO'KONLAR GRID ===== */
+.dokonlar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.dokon-card {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: .15s ease;
+}
+.dokon-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.dokon-card__head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.dokon-card__logo {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--bg-soft);
+  display: grid; place-items: center;
+  font-weight: 800; color: var(--primary); font-size: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.dokon-card__name {
+  font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap;
+}
+.dokon-card__shahar {
+  font-size: 13px; color: var(--muted);
+  margin-top: 4px;
+}
+.dokon-card__stats {
+  display: flex; gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dokon-card__stats strong { color: var(--text); font-weight: 700; }
+.dokon-card__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--primary); color: #fff;
+  font-weight: 600; font-size: 14px;
+  transition: .15s;
+}
+.dokon-card__btn:hover { background: var(--primary-dark); }
+
+/* ===== BO'SH HOLAT ===== */
+.empty {
+  text-align: center; padding: 60px 20px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  grid-column: 1 / -1;
+}
+.empty__icon { font-size: 48px; margin-bottom: 12px; }
+.empty h3 { font-size: 20px; margin-bottom: 8px; }
+.empty p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .dokonlar-page { grid-template-columns: 1fr; }
+  .dokon-filters {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 300px; max-width: 85vw;
+    z-index: 100; overflow-y: auto;
+    border-radius: 0; border: none;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    box-shadow: 0 0 40px rgba(0,0,0,.15);
+  }
+  .dokon-filters.is-open { transform: translateX(0); }
+  .filters__toggle { display: inline-flex; }
+  .dokonlar-count { order: 3; flex-basis: 100%; }
+}

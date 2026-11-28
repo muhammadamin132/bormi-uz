@@ -1,0 +1,80 @@
+/* ===== KENG KARTOCHKA ===== */
+.auth__card--wide { max-width: 520px; }
+
+/* ===== ROL TANLASH ===== */
+.role-select {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: .15s;
+  text-align: center;
+}
+.role-card:hover { border-color: var(--primary); }
+.role-card.is-active {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+.role-card__icon { font-size: 28px; margin-bottom: 4px; }
+.role-card__title { font-size: 15px; font-weight: 700; }
+.role-card__desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* ===== SELECT ===== */
+.field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
+}
+.field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* ===== PAROL KUCHI ===== */
+.parol-kuch { margin-top: 6px; }
+.parol-kuch__bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.parol-kuch__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  transition: .25s;
+}
+.parol-kuch__text { font-size: 12px; color: var(--muted); }
+
+/* ===== TO'LIQ CHECK ===== */
+.check--full {
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.check--full input { margin-top: 3px; flex-shrink: 0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .role-select { grid-template-columns: 1fr; }
+  .role-card { flex-direction: row; text-align: left; gap: 12px; padding: 14px; }
+  .role-card__desc { display: none; }
+}

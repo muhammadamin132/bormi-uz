@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sotuvchi kabineti — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sotuvchi.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi kabineti</a>
+      </nav>
+      <div class="header__actions">
+        <div class="user-menu" id="userMenu">
+          <button class="user-menu__btn" id="userBtn">
+            <span class="user-menu__avatar" id="userAvatar">S</span>
+            <span class="user-menu__name" id="userName">Sotuvchi</span>
+            <span>▾</span>
+          </button>
+          <div class="user-menu__dropdown" id="userDropdown" hidden>
+            <a href="sotuvchi.html">🏪 Sotuvchi kabineti</a>
+            <a href="kabinet.html">👤 Mening kabinetim</a>
+            <a href="#" id="chiqishBtn">🚪 Chiqish</a>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY QISM -->
+  <main class="container sotuvchi-page">
+
+    <!-- CHAP: YON PANEL -->
+    <aside class="sotuvchi-sidebar">
+      <div class="sotuvchi-profile">
+        <div class="sotuvchi-profile__logo" id="dokonLogo">T</div>
+        <h2 class="sotuvchi-profile__name" id="dokonNomi">Do'kon</h2>
+        <p class="sotuvchi-profile__meta" id="dokonMeta">—</p>
+        <span class="sotuvchi-profile__badge" id="dokonBadge">VIP</span>
+      </div>
+
+      <nav class="sotuvchi-nav">
+        <a href="#statistika" class="sotuvchi-nav__item is-active" data-tab="statistika">📊 Statistika</a>
+        <a href="#mahsulotlar" class="sotuvchi-nav__item" data-tab="mahsulotlar">📦 Mahsulotlar</a>
+        <a href="#qoshish" class="sotuvchi-nav__item" data-tab="qoshish">➕ Yangi mahsulot</a>
+        <a href="#obuna" class="sotuvchi-nav__item" data-tab="obuna">⭐ Obuna</a>
+        <a href="#dokon" class="sotuvchi-nav__item" data-tab="dokon">🏪 Do'kon sozlamalari</a>
+      </nav>
+    </aside>
+
+    <!-- O'NG: KONTENT -->
+    <section class="sotuvchi-content">
+
+      <!-- STATISTIKA -->
+      <div class="tab-panel is-active" id="tab-statistika">
+        <h2 class="tab-panel__title">Statistika</h2>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card__icon">📦</div>
+            <div class="stat-card__value" id="statMahsulot">0</div>
+            <div class="stat-card__label">Mahsulotlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">👁</div>
+            <div class="stat-card__value" id="statKorish">1 245</div>
+            <div class="stat-card__label">Ko'rishlar (30 kun)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">📞</div>
+            <div class="stat-card__value" id="statQongiroq">87</div>
+            <div class="stat-card__label">Qo'ng'iroqlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">⭐</div>
+            <div class="stat-card__value">VIP</div>
+            <div class="stat-card__label">Obuna holati</div>
+          </div>
+        </div>
+
+        <div class="stat-chart">
+          <h3>Oxirgi 7 kun</h3>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+      </div>
+
+      <!-- MAHSULOTLAR -->
+      <div class="tab-panel" id="tab-mahsulotlar">
+        <div class="tab-panel__head">
+          <h2 class="tab-panel__title">Mahsulotlar</h2>
+          <button class="btn btn--primary" id="yangiMahsulotBtn">➕ Qo'shish</button>
+        </div>
+
+        <div class="mahsulot-search">
+          <input type="search" id="mahsulotSearch" placeholder="Mahsulot qidirish...">
+        </div>
+
+        <div class="mahsulot-list" id="mahsulotList"></div>
+        <div class="empty" id="mahsulotEmpty" hidden>
+          <div class="empty__icon">📦</div>
+          <h3>Mahsulotlar yo'q</h3>
+          <p>Yangi mahsulot qo'shing.</p>
+          <button class="btn btn--primary" id="emptyQoshish">➕ Qo'shish</button>
+        </div>
+      </div>
+
+      <!-- YANGI MAHSULOT -->
+      <div class="tab-panel" id="tab-qoshish">
+        <h2 class="tab-panel__title" id="formaSarlavha">Yangi mahsulot</h2>
+        <form class="mahsulot-form" id="mahsulotForm">
+          <input type="hidden" id="editId">
+          <div class="field">
+            <label for="mNomi">Mahsulot nomi</label>
+            <input type="text" id="mNomi" placeholder="Masalan: iPhone 16 Pro Max" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="mNarx">Narx (so'm)</label>
+              <input type="number" id="mNarx" placeholder="14000000" min="0" required>
+            </div>
+            <div class="field">
+              <label for="mKategoriya">Kategoriya</label>
+              <select id="mKategoriya" required>
+                <option value="">Tanlang...</option>
+                <option value="1">Elektronika</option>
+                <option value="2">Telefonlar</option>
+                <option value="3">Televizorlar</option>
+                <option value="4">Kiyim</option>
+                <option value="5">Mebel</option>
+                <option value="6">Avtomobil</option>
+                <option value="7">Oziq-ovqat</option>
+                <option value="8">Sport</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mRasm">Rasm (emoji yoki URL)</label>
+            <input type="text" id="mRasm" placeholder="📱 yoki https://..." value="📦">
+          </div>
+          <div class="field">
+            <label for="mTavsif">Tavsif</label>
+            <textarea id="mTavsif" rows="4" placeholder="Mahsulot haqida qisqacha..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg">💾 Saqlash</button>
+            <button type="button" class="btn btn--ghost btn--lg" id="bekorBtn">Bekor qilish</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- OBUNA -->
+      <div class="tab-panel" id="tab-obuna">
+        <h2 class="tab-panel__title">Obuna rejalari</h2>
+        <p class="tab-panel__desc">Do'koningizni yuqoriga chiqaring va ko'proq xaridorlarga ko'rinadigan bo'ling.</p>
+
+        <div class="obuna-grid">
+          <div class="obuna-card">
+            <div class="obuna-card__head">
+              <h3>Bepul</h3>
+              <div class="obuna-card__price">0 <span>so'm/oy</span></div>
+            </div>
+            <ul class="obuna-card__features">
+              <li>✅ 10 tagacha mahsulot</li>
+              <li>✅ Asosiy statistika</li>
+              <li>❌ VIP belgisi</li>
+              <li>❌ TOP e'lon</li>
+            </ul>
+            <button class="btn btn--ghost btn--full" disabled>Joriy reja</button>
+          </div>
+
+          <div class="obuna-card obuna-card--popular">
+            <span class="obuna-card__badge">Mashhur</span>
+            <div class="obuna-card__head">
+              <h3>Biznes</h3>
+              <div class="obuna-card__price">99 000 <span>so'm/oy</span></div>
+            </div>
+            <ul class="obuna-card__features">
+              <li>✅ 100 tagacha mahsulot</li>
+              <li>✅ Kengaytirilgan statistika</li>
+              <li>✅ VIP belgisi</li>
+              <li>✅ 5 ta TOP e'lon</li>
+            </ul>
+            <button class="btn btn--primary btn--full" data-obuna="biznes">Tanlash</button>
+          </div>
+
+          <div class="obuna-card">
+            <div class="obuna-card__head">
+              <h3>Premium</h3>
+              <div class="obuna-card__price">299 000 <span>so'm/oy</span></div>
+            </div>
+            <ul class="obuna-card__features">
+              <li>✅ Cheksiz mahsulot</li>
+              <li>✅ To'liq statistika</li>
+              <li>✅ VIP belgisi</li>
+              <li>✅ Cheksiz TOP e'lon</li>
+              <li>✅ Bosh sahifada reklama</li>
+            </ul>
+            <button class="btn btn--primary btn--full" data-obuna="premium">Tanlash</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DO'KON SOZLAMALARI -->
+      <div class="tab-panel" id="tab-dokon">
+        <h2 class="tab-panel__title">Do'kon sozlamalari</h2>
+        <form class="mahsulot-form" id="dokonForm">
+          <div class="field">
+            <label for="dNomi">Do'kon nomi</label>
+            <input type="text" id="dNomi" required>
+          </div>
+          <div class="field">
+            <label for="dShahar">Shahar</label>
+            <select id="dShahar">
+              <option>Toshkent</option>
+              <option>Navoiy</option>
+              <option>Samarqand</option>
+              <option>Buxoro</option>
+              <option>Namangan</option>
+              <option>Andijon</option>
+              <option>Farg'ona</option>
+              <option>Qarshi</option>
+              <option>Urganch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dManzil">Manzil</label>
+            <input type="text" id="dManzil" placeholder="Ko'cha, uy raqami">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dTelefon">Telefon</label>
+              <input type="tel" id="dTelefon" placeholder="+998901234567">
+            </div>
+            <div class="field">
+              <label for="dTelegram">Telegram username</label>
+              <input type="text" id="dTelegram" placeholder="technoplus_uz">
+            </div>
+          </div>
+          <div class="field">
+            <label for="dTavsif">Do'kon haqida</label>
+            <textarea id="dTavsif" rows="4" placeholder="Do'koningiz haqida qisqacha..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">💾 Saqlash</button>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sotuvchi.js"></script>
+</body>
+</html>

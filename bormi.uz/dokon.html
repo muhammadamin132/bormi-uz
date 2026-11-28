@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do'kon — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dokon.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn" title="Sevimlilar">♡</a>
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+        <a href="royxatdan-otish.html" class="btn btn--primary">Ro'yxatdan o'tish</a>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="container breadcrumb">
+    <a href="index.html">Bosh sahifa</a>
+    <span>›</span>
+    <a href="dokonlar.html">Do'konlar</a>
+    <span>›</span>
+    <span id="breadcrumbNom">...</span>
+  </div>
+
+  <!-- DO'KON SARLAVHASI -->
+  <section class="container dokon-hero" id="dokonHero">
+    <div class="dokon-hero__logo" id="dokonLogo">D</div>
+    <div class="dokon-hero__info">
+      <h1 class="dokon-hero__name" id="dokonNomi">Yuklanmoqda...</h1>
+      <div class="dokon-hero__meta">
+        <span id="dokonShahar">📍 —</span>
+        <span id="dokonMahsulotSoni">📦 — mahsulot</span>
+        <span id="dokonVip" hidden class="badge">VIP</span>
+      </div>
+      <p class="dokon-hero__desc" id="dokonTavsif">—</p>
+    </div>
+    <div class="dokon-hero__actions">
+      <a href="#" class="btn btn--primary" id="btnQongiroq">📞 Qo'ng'iroq</a>
+      <a href="#" class="btn btn--ghost" id="btnTelegram" target="_blank">✈️ Telegram</a>
+    </div>
+  </section>
+
+  <!-- DO'KON MA'LUMOTLARI -->
+  <section class="container dokon-info">
+    <div class="dokon-info__grid" id="dokonInfoGrid"></div>
+  </section>
+
+  <!-- DO'KON MAHSULOTLARI -->
+  <section class="section container">
+    <div class="section__head">
+      <h2>Do'kon mahsulotlari</h2>
+      <span class="link" id="mahsulotSoniLabel"></span>
+    </div>
+
+    <!-- QIDIRUV (do'kon ichida) -->
+    <div class="dokon-search">
+      <input type="search" id="dokonSearch" placeholder="Do'kon ichidan qidirish...">
+    </div>
+
+    <div class="products" id="dokonMahsulotlar"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty__icon">📦</div>
+      <h3>Mahsulot topilmadi</h3>
+      <p>Boshqa so'z bilan qidirib ko'ring.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/dokon.js"></script>
+</body>
+</html>

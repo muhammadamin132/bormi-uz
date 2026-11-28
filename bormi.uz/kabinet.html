@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening kabinetim — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kabinet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn" title="Sevimlilar">♡</a>
+        <div class="user-menu" id="userMenu">
+          <button class="user-menu__btn" id="userBtn">
+            <span class="user-menu__avatar" id="userAvatar">A</span>
+            <span class="user-menu__name" id="userName">Foydalanuvchi</span>
+            <span>▾</span>
+          </button>
+          <div class="user-menu__dropdown" id="userDropdown" hidden>
+            <a href="kabinet.html">👤 Mening kabinetim</a>
+            <a href="sevimlilar.html">♥ Sevimlilar</a>
+            <a href="#" id="chiqishBtn">🚪 Chiqish</a>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY QISM -->
+  <main class="container kabinet-page">
+
+    <!-- CHAP: YON PANEL -->
+    <aside class="kabinet-sidebar">
+      <div class="kabinet-profile">
+        <div class="kabinet-profile__avatar" id="profileAvatar">A</div>
+        <h2 class="kabinet-profile__name" id="profileName">Foydalanuvchi</h2>
+        <p class="kabinet-profile__email" id="profileEmail">—</p>
+        <span class="kabinet-profile__rol" id="profileRol">Xaridor</span>
+      </div>
+
+      <nav class="kabinet-nav">
+        <a href="#profil" class="kabinet-nav__item is-active" data-tab="profil">👤 Profil</a>
+        <a href="#sozlamalar" class="kabinet-nav__item" data-tab="sozlamalar">⚙️ Sozlamalar</a>
+        <a href="#sevimlilar" class="kabinet-nav__item" data-tab="sevimlilar">♥ Sevimlilar</a>
+        <a href="#tarix" class="kabinet-nav__item" data-tab="tarix">🕐 So'rovlar tarixi</a>
+      </nav>
+    </aside>
+
+    <!-- O'NG: KONTENT -->
+    <section class="kabinet-content">
+
+      <!-- PROFIL TAB -->
+      <div class="tab-panel is-active" id="tab-profil">
+        <h2 class="tab-panel__title">Profil ma'lumotlari</h2>
+        <form class="kabinet-form" id="profilForm">
+          <div class="field">
+            <label for="ism">Ism va familiya</label>
+            <input type="text" id="ism" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon raqam</label>
+            <input type="tel" id="telefon" required>
+          </div>
+          <div class="field">
+            <label for="shahar">Shahar</label>
+            <select id="shahar">
+              <option value="">Tanlang...</option>
+              <option>Toshkent</option>
+              <option>Navoiy</option>
+              <option>Samarqand</option>
+              <option>Buxoro</option>
+              <option>Namangan</option>
+              <option>Andijon</option>
+              <option>Farg'ona</option>
+              <option>Qarshi</option>
+              <option>Urganch</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary">Saqlash</button>
+        </form>
+      </div>
+
+      <!-- SOZLAMALAR TAB -->
+      <div class="tab-panel" id="tab-sozlamalar">
+        <h2 class="tab-panel__title">Sozlamalar</h2>
+
+        <div class="settings-group">
+          <h3>Bildirishnomalar</h3>
+          <label class="switch-row">
+            <span>Email orqali xabarnomalar</span>
+            <input type="checkbox" id="setEmail" checked>
+          </label>
+          <label class="switch-row">
+            <span>SMS orqali xabarnomalar</span>
+            <input type="checkbox" id="setSms">
+          </label>
+          <label class="switch-row">
+            <span>Yangi mahsulotlar haqida</span>
+            <input type="checkbox" id="setYangi" checked>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3>Parolni o'zgartirish</h3>
+          <div class="field">
+            <label for="eskiParol">Eski parol</label>
+            <input type="password" id="eskiParol" placeholder="Eski parolingiz">
+          </div>
+          <div class="field">
+            <label for="yangiParol">Yangi parol</label>
+            <input type="password" id="yangiParol" placeholder="Kamida 8 belgi">
+          </div>
+          <button class="btn btn--primary" id="parolBtn">Parolni yangilash</button>
+        </div>
+
+        <div class="settings-group settings-group--danger">
+          <h3>Xavfli zona</h3>
+          <p>Hisobingizni butunlay o'chirib tashlaysiz. Bu amalni qaytarib bo'lmaydi.</p>
+          <button class="btn btn--danger" id="ochirishBtn">Hisobni o'chirish</button>
+        </div>
+      </div>
+
+      <!-- SEVIMLILAR TAB -->
+      <div class="tab-panel" id="tab-sevimlilar">
+        <h2 class="tab-panel__title">Sevimlilar</h2>
+        <p class="tab-panel__desc" id="sevimlilarCount">—</p>
+        <div class="products" id="sevimlilarGrid"></div>
+        <div class="empty" id="sevimlilarEmpty" hidden>
+          <div class="empty__icon">♡</div>
+          <h3>Sevimlilar bo'sh</h3>
+          <p>Mahsulot sahifasidagi ♥ tugmasini bosib saqlang.</p>
+        </div>
+      </div>
+
+      <!-- TARIX TAB -->
+      <div class="tab-panel" id="tab-tarix">
+        <h2 class="tab-panel__title">So'rovlar tarixi</h2>
+        <p class="tab-panel__desc">Siz ko'rgan va bog'langan mahsulotlar.</p>
+        <div class="tarix-list" id="tarixList"></div>
+        <div class="empty" id="tarixEmpty" hidden>
+          <div class="empty__icon">🕐</div>
+          <h3>Tarix bo'sh</h3>
+          <p>Mahsulotlarni ko'rganingizda bu yerda paydo bo'ladi.</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/kabinet.js"></script>
+</body>
+</html>

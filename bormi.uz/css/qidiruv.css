@@ -1,0 +1,126 @@
+/* ===== QIDIRUV PANKASI ===== */
+.searchbar {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.search--compact {
+  max-width: 640px;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* ===== NATIJALAR SARLAVHASI ===== */
+.results { padding: 28px 20px 56px; }
+.results__head { margin-bottom: 22px; }
+.results__title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 4px;
+}
+.results__count { color: var(--muted); font-size: 14px; }
+
+.results__layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ===== FILTRLAR ===== */
+.filters {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+}
+.filters__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.filters__head h2 { font-size: 17px; font-weight: 700; }
+.filters__reset {
+  background: none; border: none;
+  color: var(--primary); font-size: 13px;
+  font-weight: 600; cursor: pointer;
+}
+.filters__reset:hover { text-decoration: underline; }
+
+.filter { padding: 16px 0; border-top: 1px solid var(--border); }
+.filter:first-of-type { border-top: none; padding-top: 0; }
+.filter h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+.filter__options { display: flex; flex-direction: column; gap: 8px; }
+.filter__option {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--text); cursor: pointer;
+}
+.filter__option input { accent-color: var(--primary); }
+.filter__option span { flex: 1; }
+.filter__option small { color: var(--muted); font-size: 12px; }
+
+.filter__price {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.filter__price input {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; outline: none;
+}
+.filter__price input:focus { border-color: var(--primary); }
+.filter__price span { color: var(--muted); font-size: 13px; }
+.filter__apply { width: 100%; padding: 8px; font-size: 13px; }
+
+/* ===== TOOLBAR ===== */
+.results__toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 18px;
+}
+.filters__toggle {
+  display: none;
+  padding: 8px 14px; border: 1px solid var(--border);
+  background: #fff; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.sort { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.sort label { color: var(--muted); }
+.sort select {
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 14px;
+  background: #fff; cursor: pointer; outline: none;
+}
+.sort select:focus { border-color: var(--primary); }
+
+/* ===== BO'SH HOLAT ===== */
+.empty {
+  text-align: center; padding: 60px 20px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty__icon { font-size: 48px; margin-bottom: 12px; }
+.empty h3 { font-size: 20px; margin-bottom: 8px; }
+.empty p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .results__layout { grid-template-columns: 1fr; }
+  .filters {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 300px; max-width: 85vw;
+    z-index: 100; overflow-y: auto;
+    border-radius: 0; border: none;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    box-shadow: 0 0 40px rgba(0,0,0,.15);
+  }
+  .filters.is-open { transform: translateX(0); }
+  .filters__toggle { display: inline-flex; }
+  .sort { margin-left: auto; }
+}

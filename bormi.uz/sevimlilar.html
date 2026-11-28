@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sevimlilar — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sevimlilar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn is-active" title="Sevimlilar">♥</a>
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+        <a href="royxatdan-otish.html" class="btn btn--primary">Ro'yxatdan o'tish</a>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SARLAVHA -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>♥ Sevimlilar</h1>
+      <p>Saqlangan mahsulotlaringiz — keyinroq ko'rish uchun.</p>
+    </div>
+  </section>
+
+  <!-- ASOSIY QISM -->
+  <main class="container sevimlilar-page">
+    <div class="sevimlilar-toolbar">
+      <p class="sevimlilar-count" id="sevimlilarCount"></p>
+      <button class="btn btn--ghost" id="tozalashBtn" hidden>🗑 Hammasini o'chirish</button>
+    </div>
+
+    <div class="products" id="sevimlilarGrid"></div>
+
+    <!-- BO'SH HOLAT -->
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty__icon">♡</div>
+      <h3>Sevimlilar bo'sh</h3>
+      <p>Mahsulot sahifasidagi "♡ Sevimlilarga" tugmasini bosib saqlang.</p>
+      <a href="qidiruv.html" class="btn btn--primary">Mahsulotlarni ko'rish</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sevimlilar.js"></script>
+</body>
+</html>

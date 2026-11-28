@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <span class="admin-badge">ADMIN</span>
+      <div class="header__actions">
+        <div class="user-menu" id="userMenu">
+          <button class="user-menu__btn" id="userBtn">
+            <span class="user-menu__avatar">A</span>
+            <span class="user-menu__name">Administrator</span>
+            <span>▾</span>
+          </button>
+          <div class="user-menu__dropdown" id="userDropdown" hidden>
+            <a href="index.html">🏠 Bosh sahifa</a>
+            <a href="#" id="chiqishBtn">🚪 Chiqish</a>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY QISM -->
+  <main class="container admin-page">
+
+    <!-- CHAP: YON PANEL -->
+    <aside class="admin-sidebar">
+      <nav class="admin-nav">
+        <a href="#dashboard" class="admin-nav__item is-active" data-tab="dashboard">📊 Dashboard</a>
+        <a href="#foydalanuvchilar" class="admin-nav__item" data-tab="foydalanuvchilar">👥 Foydalanuvchilar</a>
+        <a href="#dokonlar" class="admin-nav__item" data-tab="dokonlar">🏪 Do'konlar</a>
+        <a href="#mahsulotlar" class="admin-nav__item" data-tab="mahsulotlar">📦 Mahsulotlar</a>
+        <a href="#moderatsiya" class="admin-nav__item" data-tab="moderatsiya">🛡 Moderatsiya <span class="badge-count" id="modBadge">3</span></a>
+        <a href="#reklama" class="admin-nav__item" data-tab="reklama">📢 Reklama</a>
+        <a href="#sozlamalar" class="admin-nav__item" data-tab="sozlamalar">⚙️ Sozlamalar</a>
+      </nav>
+    </aside>
+
+    <!-- O'NG: KONTENT -->
+    <section class="admin-content">
+
+      <!-- DASHBOARD -->
+      <div class="tab-panel is-active" id="tab-dashboard">
+        <h2 class="tab-panel__title">Dashboard</h2>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card__icon">👥</div>
+            <div class="stat-card__value" id="statUser">1 248</div>
+            <div class="stat-card__label">Foydalanuvchilar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">🏪</div>
+            <div class="stat-card__value" id="statDokon">86</div>
+            <div class="stat-card__label">Do'konlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">📦</div>
+            <div class="stat-card__value" id="statMahsulot">3 421</div>
+            <div class="stat-card__label">Mahsulotlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">🛡</div>
+            <div class="stat-card__value" id="statModeratsiya">3</div>
+            <div class="stat-card__label">Kutilayotgan</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Oxirgi 7 kun (ro'yxatdan o'tishlar)</h3>
+            <div class="chart-bars" id="chartBars"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Oxirgi harakatlar</h3>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOYDALANUVCHILAR -->
+      <div class="tab-panel" id="tab-foydalanuvchilar">
+        <div class="tab-panel__head">
+          <h2 class="tab-panel__title">Foydalanuvchilar</h2>
+          <input type="search" id="userSearch" placeholder="Qidirish..." class="admin-search">
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Ism</th>
+                <th>Email / Telefon</th>
+                <th>Rol</th>
+                <th>Sana</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DO'KONLAR -->
+      <div class="tab-panel" id="tab-dokonlar">
+        <div class="tab-panel__head">
+          <h2 class="tab-panel__title">Do'konlar</h2>
+          <input type="search" id="dokonSearch" placeholder="Qidirish..." class="admin-search">
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Do'kon</th>
+                <th>Shahar</th>
+                <th>Mahsulot</th>
+                <th>VIP</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="dokonTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MAHSULOTLAR -->
+      <div class="tab-panel" id="tab-mahsulotlar">
+        <div class="tab-panel__head">
+          <h2 class="tab-panel__title">Mahsulotlar</h2>
+          <input type="search" id="mahsulotSearch" placeholder="Qidirish..." class="admin-search">
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mahsulot</th>
+                <th>Narx</th>
+                <th>Do'kon</th>
+                <th>Holat</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="mahsulotTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODERATSIYA -->
+      <div class="tab-panel" id="tab-moderatsiya">
+        <h2 class="tab-panel__title">Moderatsiya</h2>
+        <p class="tab-panel__desc">Tasdiqlash kutilayotgan e'lonlar va shikoyatlar.</p>
+        <div class="moderatsiya-list" id="moderatsiyaList"></div>
+        <div class="empty" id="modEmpty" hidden>
+          <div class="empty__icon">✅</div>
+          <h3>Hammasi toza!</h3>
+          <p>Moderatsiya kutayotgan e'lonlar yo'q.</p>
+        </div>
+      </div>
+
+      <!-- REKLAMA -->
+      <div class="tab-panel" id="tab-reklama">
+        <h2 class="tab-panel__title">Reklama boshqaruvi</h2>
+        <p class="tab-panel__desc">Bosh sahifadagi bannerlar va TOP e'lonlar.</p>
+        <div class="reklama-grid" id="reklamaGrid"></div>
+      </div>
+
+      <!-- SOZLAMALAR -->
+      <div class="tab-panel" id="tab-sozlamalar">
+        <h2 class="tab-panel__title">Tizim sozlamalari</h2>
+        <form class="admin-form" id="sozlamaForm">
+          <div class="field">
+            <label for="saytNomi">Sayt nomi</label>
+            <input type="text" id="saytNomi" value="BorMi.uz">
+          </div>
+          <div class="field">
+            <label for="aloqaEmail">Aloqa email</label>
+            <input type="email" id="aloqaEmail" value="info@bormi.uz">
+          </div>
+          <div class="field">
+            <label for="aloqaTelefon">Aloqa telefon</label>
+            <input type="tel" id="aloqaTelefon" value="+998901234567">
+          </div>
+          <div class="settings-group">
+            <h3>Funksiyalar</h3>
+            <label class="switch-row">
+              <span>Yangi ro'yxatdan o'tishlar</span>
+              <input type="checkbox" id="setRoyxat" checked>
+            </label>
+            <label class="switch-row">
+              <span>Yangi e'lonlar avtomatik tasdiqlanadi</span>
+              <input type="checkbox" id="setAvto">
+            </label>
+            <label class="switch-row">
+              <span>Texnik ishlar rejimi</span>
+              <input type="checkbox" id="setTexnik">
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">💾 Saqlash</button>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Admin panel</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

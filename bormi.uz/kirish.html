@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER (soddalashtirilgan) -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <div class="header__actions">
+        <a href="royxatdan-otish.html" class="btn btn--ghost">Ro'yxatdan o'tish</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY QISM -->
+  <main class="auth">
+    <div class="auth__card">
+      <div class="auth__head">
+        <h1>Xush kelibsiz!</h1>
+        <p>Hisobingizga kiring</p>
+      </div>
+
+      <!-- TABLAR -->
+      <div class="auth__tabs">
+        <button class="auth__tab is-active" data-tab="email">📧 Email</button>
+        <button class="auth__tab" data-tab="telefon">📱 Telefon</button>
+      </div>
+
+      <!-- EMAIL FORMASI -->
+      <form class="auth__form" id="emailForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="siz@example.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="parol">Parol</label>
+          <div class="field__wrap">
+            <input type="password" id="parol" placeholder="Parolingiz" required autocomplete="current-password">
+            <button type="button" class="field__eye" data-eye="parol">👁</button>
+          </div>
+        </div>
+
+        <div class="auth__row">
+          <label class="check">
+            <input type="checkbox" id="eslab"> <span>Eslab qolish</span>
+          </label>
+          <a href="#" class="link">Parolni tiklash?</a>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--full">Kirish</button>
+
+        <p class="auth__error" id="emailError" hidden></p>
+      </form>
+
+      <!-- TELEFON FORMASI -->
+      <form class="auth__form" id="telefonForm" hidden>
+        <div class="field">
+          <label for="telefon">Telefon raqam</label>
+          <div class="field__phone">
+            <span class="field__prefix">+998</span>
+            <input type="tel" id="telefon" placeholder="90 123 45 67" required autocomplete="tel" maxlength="12">
+          </div>
+        </div>
+
+        <!-- SMS KOD (boshlang'ich yashirin) -->
+        <div id="smsBlok" hidden>
+          <div class="field">
+            <label for="smsKod">SMS kod</label>
+            <input type="text" id="smsKod" placeholder="6 xonali kod" maxlength="6" inputmode="numeric">
+          </div>
+          <p class="auth__hint">Kod <span id="kodTimer">60</span> soniyada qayta yuboriladi.</p>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--full" id="telefonBtn">
+          Kod yuborish
+        </button>
+
+        <p class="auth__error" id="telefonError" hidden></p>
+      </form>
+
+      <!-- AJRATUVCHI -->
+      <div class="auth__divider"><span>yoki</span></div>
+
+      <!-- IJTIMOIY KIRISH (demo) -->
+      <div class="auth__social">
+        <button class="social-btn" type="button" title="Google">
+          <span>🔵</span> Google
+        </button>
+        <button class="social-btn" type="button" title="Telegram">
+          <span>✈️</span> Telegram
+        </button>
+      </div>
+
+      <p class="auth__footer">
+        Hisobingiz yo'qmi? <a href="royxatdan-otish.html" class="link">Ro'yxatdan o'tish</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- FOOTER (soddalashtirilgan) -->
+  <footer class="footer footer--min">
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* ===== USER MENYU ===== */
+.user-menu { position: relative; }
+.user-menu__btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .15s;
+}
+.user-menu__btn:hover { border-color: var(--primary); }
+.user-menu__avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 14px;
+  flex-shrink: 0;
+}
+.user-menu__name { font-size: 14px; font-weight: 600; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.user-menu__dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 200px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+  z-index: 50;
+}
+.user-menu__dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.user-menu__dropdown a:hover { background: var(--bg-soft); }
+
+/* ===== KABINET SAHIFASI ===== */
+.kabinet-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  padding: 32px 20px 56px;
+  align-items: start;
+  min-height: calc(100vh - 200px);
+}
+
+/* ===== YON PANEL ===== */
+.kabinet-sidebar {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: sticky;
+  top: 84px;
+}
+
+.kabinet-profile { text-align: center; margin-bottom: 24px; }
+.kabinet-profile__avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center;
+  font-size: 32px; font-weight: 800;
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 20px rgba(37,99,235,.25);
+}
+.kabinet-profile__name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.kabinet-profile__email { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.kabinet-profile__rol {
+  display: inline-block;
+  padding: 3px 10px;
+  background: #eff6ff; color: var(--primary);
+  border-radius: 6px;
+  font-size: 12px; font-weight: 700;
+}
+
+.kabinet-nav { display: flex; flex-direction: column; gap: 4px; }
+.kabinet-nav__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text);
+  transition: .15s;
+}
+.kabinet-nav__item:hover { background: var(--bg-soft); }
+.kabinet-nav__item.is-active {
+  background: #eff6ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== KONTENT ===== */
+.kabinet-content {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  min-height: 500px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.is-active { display: block; }
+
+.tab-panel__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-panel__desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+/* ===== FORMA ===== */
+.kabinet-form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+.kabinet-form .field input,
+.kabinet-form .field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+}
+.kabinet-form .field input:focus,
+.kabinet-form .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.kabinet-form button { align-self: flex-start; }
+
+/* ===== SOZLAMALAR ===== */
+.settings-group {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-group:last-child { border-bottom: none; }
+.settings-group h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.settings-group p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.switch-row input {
+  position: relative;
+  width: 44px; height: 24px;
+  appearance: none;
+  background: var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .2s;
+  flex-shrink: 0;
+}
+.switch-row input::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 20px; height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+.switch-row input:checked { background: var(--primary); }
+.switch-row input:checked::after { left: 22px; }
+
+.settings-group--danger {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 10px;
+}
+.settings-group--danger h3 { color: #dc2626; }
+.settings-group--danger p { color: #991b1b; }
+
+.btn--danger {
+  background: #dc2626; color: #fff;
+  padding: 10px 18px; border-radius: 10px;
+  font-weight: 600; font-size: 14px;
+  border: none; cursor: pointer;
+}
+.btn--danger:hover { background: #b91c1c; }
+
+/* ===== TARIX ===== */
+.tarix-list { display: flex; flex-direction: column; gap: 10px; }
+.tarix-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.tarix-item__icon {
+  width: 44px; height: 44px;
+  background: #fff; border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.tarix-item__body { flex: 1; }
+.tarix-item__name { font-weight: 600; font-size: 14px; }
+.tarix-item__meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ===== BO'SH HOLAT ===== */
+.empty {
+  text-align: center; padding: 50px 20px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty__icon { font-size: 48px; margin-bottom: 10px; }
+.empty h3 { font-size: 18px; margin-bottom: 6px; }
+.empty p { font-size: 14px; color: var(--muted); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .kabinet-page { grid-template-columns: 1fr; }
+  .kabinet-sidebar { position: static; }
+  .user-menu__name { display: none; }
+}

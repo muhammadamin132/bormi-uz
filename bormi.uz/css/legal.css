@@ -1,0 +1,98 @@
+/* ===== SAHIFA SARLAVHASI ===== */
+.page-hero {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0 40px;
+  text-align: center;
+}
+.page-hero__title {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  margin-bottom: 8px;
+}
+.page-hero__subtitle { color: var(--muted); font-size: 15px; }
+
+/* ===== LEGAL LAYOUT ===== */
+.legal {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  padding: 48px 20px 64px;
+  align-items: start;
+}
+
+/* ===== MUNDARIJA ===== */
+.legal__toc {
+  position: sticky;
+  top: 88px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.legal__toc h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.legal__toc a {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+  padding: 6px 0;
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  margin-left: -10px;
+  transition: .15s;
+}
+.legal__toc a:hover {
+  color: var(--primary);
+  border-left-color: var(--primary);
+}
+
+/* ===== KONTENT ===== */
+.legal__content {
+  max-width: 760px;
+}
+.legal__content section {
+  margin-bottom: 32px;
+  scroll-margin-top: 88px;
+}
+.legal__content h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -.3px;
+}
+.legal__content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 12px;
+}
+.legal__content ul {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+}
+.legal__content li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.legal__content a {
+  color: var(--primary);
+  font-weight: 500;
+}
+.legal__content a:hover { text-decoration: underline; }
+.legal__content strong { color: var(--text); font-weight: 600; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .legal { grid-template-columns: 1fr; gap: 24px; }
+  .legal__toc { position: static; }
+}

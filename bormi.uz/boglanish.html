@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bog'lanish — BorMi.uz</title>
+  <meta name="description" content="BorMi.uz bilan bog'lanish: telefon, Telegram, email va aloqa formasi.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/static.css">
+  <link rel="stylesheet" href="css/boglanish.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn" title="Sevimlilar">♡</a>
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+        <a href="royxatdan-otish.html" class="btn btn--primary">Ro'yxatdan o'tish</a>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="static-hero">
+    <div class="container static-hero__inner">
+      <span class="static-hero__tag">Bog'lanish</span>
+      <h1>Biz bilan bog'laning</h1>
+      <p>Savolingiz, taklifingiz yoki shikoyatingiz bormi? Quyidagi usullardan birini tanlang — tez javob beramiz.</p>
+    </div>
+  </section>
+
+  <!-- ALOQA KARTOCHKALARI -->
+  <section class="container static-section">
+    <div class="aloqa-grid">
+      <a href="tel:+998901234567" class="aloqa-card">
+        <div class="aloqa-card__icon">📞</div>
+        <h3>Telefon</h3>
+        <p>+998 90 123 45 67</p>
+        <span>Dush–Shan, 9:00–18:00</span>
+      </a>
+      <a href="https://t.me/bormi_uz" target="_blank" class="aloqa-card">
+        <div class="aloqa-card__icon">✈️</div>
+        <h3>Telegram</h3>
+        <p>@bormi_uz</p>
+        <span>Tezkor javob</span>
+      </a>
+      <a href="mailto:info@bormi.uz" class="aloqa-card">
+        <div class="aloqa-card__icon">📧</div>
+        <h3>Email</h3>
+        <p>info@bormi.uz</p>
+        <span>24 soat ichida</span>
+      </a>
+      <a href="#" class="aloqa-card">
+        <div class="aloqa-card__icon">📍</div>
+        <h3>Manzil</h3>
+        <p>Toshkent sh.</p>
+        <span>Chilonzor, Bunyodkor 12</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FORMA + MA'LUMOT -->
+  <section class="container static-section">
+    <div class="form-layout">
+
+      <!-- CHAP: FORMA -->
+      <div class="form-card">
+        <h2>Xabar yuborish</h2>
+        <p class="form-card__desc">Formani to'ldiring — 24 soat ichida javob beramiz.</p>
+
+        <form class="aloqa-form" id="aloqaForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="ism">Ismingiz *</label>
+              <input type="text" id="ism" placeholder="Aliyev Vali" required>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon *</label>
+              <input type="tel" id="telefon" placeholder="+998 90 123 45 67" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="siz@example.com">
+          </div>
+
+          <div class="field">
+            <label for="mavzu">Mavzu *</label>
+            <select id="mavzu" required>
+              <option value="">Tanlang...</option>
+              <option>Umumiy savol</option>
+              <option>Texnik muammo</option>
+              <option>Sotuvchi bo'lish</option>
+              <option>Shikoyat</option>
+              <option>Hamkorlik</option>
+              <option>Boshqa</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="xabar">Xabar *</label>
+            <textarea id="xabar" rows="6" placeholder="Xabaringizni yozing..." required></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="rozilik" required>
+            <span><a href="maxfiylik.html" class="link" target="_blank">Maxfiylik siyosati</a>ga roziman</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--lg">📨 Xabar yuborish</button>
+
+          <p class="auth__error" id="formError" hidden></p>
+        </form>
+      </div>
+
+      <!-- O'NG: QO'SHIMCHA MA'LUMOT -->
+      <aside class="info-card">
+        <h3>Tez javob kerakmi?</h3>
+        <p>Telegram orqali yozing — odatda 15 daqiqa ichida javob beramiz.</p>
+        <a href="https://t.me/bormi_uz" target="_blank" class="btn btn--primary btn--full">✈️ Telegram'da yozish</a>
+
+        <div class="info-divider"></div>
+
+        <h3>Ish vaqti</h3>
+        <ul class="info-list">
+          <li><span>Dushanba–Juma</span><strong>9:00–18:00</strong></li>
+          <li><span>Shanba</span><strong>10:00–15:00</strong></li>
+          <li><span>Yakshanba</span><strong>Dam olish</strong></li>
+        </ul>
+
+        <div class="info-divider"></div>
+
+        <h3>Ofis manzili</h3>
+        <p class="info-address">
+          Toshkent sh., Chilonzor tumani,<br>
+          Bunyodkor ko'chasi 12, 3-qavat
+        </p>
+
+        <div class="info-divider"></div>
+
+        <h3>Rekvizitlar</h3>
+        <ul class="info-list">
+          <li><span>STIR</span><strong>123456789</strong></li>
+          <li><span>Hisob raqam</span><strong>2020 8000 1234 5678</strong></li>
+        </ul>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/boglanish.js"></script>
+</body>
+</html>

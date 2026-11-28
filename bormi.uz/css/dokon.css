@@ -1,0 +1,97 @@
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+  padding: 18px 20px 0;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--primary); }
+
+/* ===== DO'KON HERO ===== */
+.dokon-hero {
+  display: flex; align-items: center; gap: 22px;
+  flex-wrap: wrap;
+  padding: 24px 20px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.dokon-hero__logo {
+  width: 88px; height: 88px; border-radius: 20px;
+  background: #fff;
+  display: grid; place-items: center;
+  font-weight: 800; color: var(--primary); font-size: 36px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.dokon-hero__info { flex: 1; min-width: 220px; }
+.dokon-hero__name {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.dokon-hero__meta {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 14px; color: var(--muted);
+  margin-bottom: 10px;
+}
+.dokon-hero__desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6;
+  max-width: 600px;
+}
+.dokon-hero__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ===== DO'KON MA'LUMOTLARI ===== */
+.dokon-info { padding: 0 20px 8px; }
+.dokon-info__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.info-item { display: flex; flex-direction: column; gap: 4px; }
+.info-item__label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.info-item__value { font-size: 15px; font-weight: 600; }
+
+/* ===== DO'KON QIDIRUVI ===== */
+.dokon-search {
+  margin-bottom: 20px;
+}
+.dokon-search input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+}
+.dokon-search input:focus { border-color: var(--primary); }
+
+/* ===== BO'SH HOLAT ===== */
+.empty {
+  text-align: center; padding: 60px 20px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty__icon { font-size: 48px; margin-bottom: 12px; }
+.empty h3 { font-size: 20px; margin-bottom: 8px; }
+.empty p { color: var(--muted); font-size: 14px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+  .dokon-hero { padding: 18px; gap: 16px; }
+  .dokon-hero__logo { width: 68px; height: 68px; font-size: 28px; }
+  .dokon-hero__actions { width: 100%; }
+  .dokon-hero__actions .btn { flex: 1; }
+}

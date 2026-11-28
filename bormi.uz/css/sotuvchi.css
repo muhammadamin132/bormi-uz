@@ -1,0 +1,315 @@
+/* ===== USER MENYU (kabinet bilan bir xil) ===== */
+.user-menu { position: relative; }
+.user-menu__btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .15s;
+}
+.user-menu__btn:hover { border-color: var(--primary); }
+.user-menu__avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 14px;
+}
+.user-menu__name { font-size: 14px; font-weight: 600; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-menu__dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 210px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+  z-index: 50;
+}
+.user-menu__dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.user-menu__dropdown a:hover { background: var(--bg-soft); }
+
+/* ===== SOTUVCHI SAHIFASI ===== */
+.sotuvchi-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  padding: 32px 20px 56px;
+  align-items: start;
+  min-height: calc(100vh - 200px);
+}
+
+/* ===== YON PANEL ===== */
+.sotuvchi-sidebar {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: sticky;
+  top: 84px;
+}
+
+.sotuvchi-profile { text-align: center; margin-bottom: 24px; }
+.sotuvchi-profile__logo {
+  width: 76px; height: 76px; border-radius: 18px;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center;
+  font-size: 30px; font-weight: 800;
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 20px rgba(37,99,235,.25);
+}
+.sotuvchi-profile__name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.sotuvchi-profile__meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.sotuvchi-profile__badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: #fef3c7; color: #92400e;
+  border-radius: 6px;
+  font-size: 12px; font-weight: 700;
+}
+
+.sotuvchi-nav { display: flex; flex-direction: column; gap: 4px; }
+.sotuvchi-nav__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text);
+  transition: .15s;
+}
+.sotuvchi-nav__item:hover { background: var(--bg-soft); }
+.sotuvchi-nav__item.is-active {
+  background: #eff6ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== KONTENT ===== */
+.sotuvchi-content {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  min-height: 500px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.is-active { display: block; }
+
+.tab-panel__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-panel__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-panel__head .tab-panel__title {
+  margin: 0; padding: 0; border: none;
+}
+.tab-panel__desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+/* ===== STATISTIKA ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.stat-card__icon { font-size: 28px; margin-bottom: 8px; }
+.stat-card__value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -.5px;
+  margin-bottom: 4px;
+}
+.stat-card__label { font-size: 13px; color: var(--muted); }
+
+.stat-chart h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.chart-bars {
+  display: flex; align-items: flex-end; gap: 10px;
+  height: 180px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(to top, var(--primary), #60a5fa);
+  border-radius: 6px 6px 0 0;
+  min-height: 8px;
+  position: relative;
+  transition: .3s;
+}
+.chart-bar:hover { opacity: .85; }
+.chart-bar::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chart-bar::before {
+  content: attr(data-val);
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ===== MAHSULOT RO'YXATI ===== */
+.mahsulot-search { margin-bottom: 16px; }
+.mahsulot-search input {
+  width: 100%; max-width: 400px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+.mahsulot-search input:focus { border-color: var(--primary); }
+
+.mahsulot-list { display: flex; flex-direction: column; gap: 10px; }
+
+.mahsulot-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: .15s;
+}
+.mahsulot-item:hover { border-color: var(--primary); }
+.mahsulot-item__img {
+  width: 56px; height: 56px;
+  background: #fff; border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 26px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mahsulot-item__body { flex: 1; min-width: 0; }
+.mahsulot-item__name {
+  font-weight: 700; font-size: 15px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mahsulot-item__meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.mahsulot-item__price { font-size: 15px; font-weight: 800; color: var(--primary); }
+.mahsulot-item__actions { display: flex; gap: 6px; }
+.icon-btn-sm {
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .15s;
+}
+.icon-btn-sm:hover { background: var(--bg-soft); border-color: var(--primary); }
+.icon-btn-sm--danger:hover { background: #fef2f2; border-color: #ef4444; color: #ef4444; }
+
+/* ===== FORMA ===== */
+.mahsulot-form { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+.field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ===== OBUNA ===== */
+.obuna-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.obuna-card {
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex; flex-direction: column;
+}
+.obuna-card--popular { border-color: var(--primary); box-shadow: 0 8px 30px rgba(37,99,235,.12); }
+.obuna-card__badge {
+  position: absolute; top: -10px; right: 20px;
+  background: var(--primary); color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700;
+}
+.obuna-card__head { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.obuna-card__head h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.obuna-card__price {
+  font-size: 26px; font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -.5px;
+}
+.obuna-card__price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+.obuna-card__features {
+  list-style: none;
+  margin-bottom: 20px;
+  flex: 1;
+}
+.obuna-card__features li {
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+/* ===== BO'SH HOLAT ===== */
+.empty {
+  text-align: center; padding: 50px 20px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty__icon { font-size: 48px; margin-bottom: 10px; }
+.empty h3 { font-size: 18px; margin-bottom: 6px; }
+.empty p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sotuvchi-page { grid-template-columns: 1fr; }
+  .sotuvchi-sidebar { position: static; }
+  .user-menu__name { display: none; }
+  .field-row { grid-template-columns: 1fr; }
+}

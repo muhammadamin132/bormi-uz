@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro'yxatdan o'tish — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/royxatdan-otish.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <div class="header__actions">
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY QISM -->
+  <main class="auth">
+    <div class="auth__card auth__card--wide">
+      <div class="auth__head">
+        <h1>Ro'yxatdan o'tish</h1>
+        <p>BorMi.uz ga qo'shiling — bepul</p>
+      </div>
+
+      <!-- ROL TANLASH -->
+      <div class="role-select" id="roleSelect">
+        <button class="role-card is-active" data-rol="xaridor">
+          <span class="role-card__icon">🛒</span>
+          <span class="role-card__title">Xaridor</span>
+          <span class="role-card__desc">Mahsulot qidirish va solishtirish</span>
+        </button>
+        <button class="role-card" data-rol="sotuvchi">
+          <span class="role-card__icon">🏪</span>
+          <span class="role-card__title">Sotuvchi</span>
+          <span class="role-card__desc">Do'kon ochish va mahsulot joylash</span>
+        </button>
+      </div>
+
+      <!-- FORMA -->
+      <form class="auth__form" id="regForm">
+        <div class="field">
+          <label for="ism">Ism va familiya</label>
+          <input type="text" id="ism" placeholder="Aliyev Vali" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="siz@example.com" required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="telefon">Telefon raqam</label>
+          <div class="field__phone">
+            <span class="field__prefix">+998</span>
+            <input type="tel" id="telefon" placeholder="90 123 45 67" required autocomplete="tel" maxlength="12">
+          </div>
+        </div>
+
+        <!-- SOTUVCHI UCHUN QO'SHIMCHA MAYDONLAR -->
+        <div id="sotuvchiFields" hidden>
+          <div class="field">
+            <label for="dokonNomi">Do'kon nomi</label>
+            <input type="text" id="dokonNomi" placeholder="Masalan: TechnoPlus">
+          </div>
+          <div class="field">
+            <label for="dokonShahar">Shahar</label>
+            <select id="dokonShahar">
+              <option value="">Tanlang...</option>
+              <option>Toshkent</option>
+              <option>Navoiy</option>
+              <option>Samarqand</option>
+              <option>Buxoro</option>
+              <option>Namangan</option>
+              <option>Andijon</option>
+              <option>Farg'ona</option>
+              <option>Qarshi</option>
+              <option>Urganch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="parol">Parol</label>
+          <div class="field__wrap">
+            <input type="password" id="parol" placeholder="Kamida 8 belgi" required autocomplete="new-password" minlength="8">
+            <button type="button" class="field__eye" data-eye="parol">👁</button>
+          </div>
+          <div class="parol-kuch" id="parolKuch">
+            <div class="parol-kuch__bar"><div class="parol-kuch__fill" id="parolFill"></div></div>
+            <span class="parol-kuch__text" id="parolText">Kamida 8 belgi</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="parol2">Parolni tasdiqlang</label>
+          <input type="password" id="parol2" placeholder="Parolni qayta kiriting" required autocomplete="new-password">
+        </div>
+
+        <label class="check check--full">
+          <input type="checkbox" id="shartlar" required>
+          <span><a href="shartlar.html" class="link" target="_blank">Foydalanish shartlari</a> va <a href="maxfiylik.html" class="link" target="_blank">maxfiylik siyosati</a>ga roziman</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--full">Ro'yxatdan o'tish</button>
+
+        <p class="auth__error" id="regError" hidden></p>
+      </form>
+
+      <p class="auth__footer">
+        Hisobingiz bormi? <a href="kirish.html" class="link">Kirish</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer footer--min">
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/royxatdan-otish.js"></script>
+</body>
+</html>

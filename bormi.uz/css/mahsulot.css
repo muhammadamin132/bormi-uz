@@ -1,0 +1,162 @@
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+  padding: 18px 20px 0;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb span { color: var(--muted); }
+
+/* ===== MAHSULOT SAHIFASI ===== */
+.product-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 28px 20px 56px;
+  align-items: start;
+}
+
+/* ===== GALEREYA ===== */
+.product-gallery__main {
+  aspect-ratio: 1;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: grid; place-items: center;
+  font-size: 120px;
+  margin-bottom: 12px;
+}
+.product-gallery__thumbs {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.thumb {
+  width: 72px; height: 72px;
+  background: var(--bg-soft);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 28px; cursor: pointer;
+  transition: .15s;
+}
+.thumb:hover, .thumb.is-active { border-color: var(--primary); }
+
+/* ===== MA'LUMOT ===== */
+.product-info__title {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  margin-bottom: 12px;
+}
+.product-info__price {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+.product-info__meta {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 14px; color: var(--muted);
+  margin-bottom: 22px;
+}
+.meta-item { display: inline-flex; align-items: center; gap: 4px; }
+
+.product-info__actions {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+/* ===== DO'KON KARTOCHKASI ===== */
+.shop-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  transition: .15s;
+}
+.shop-card:hover { border-color: var(--primary); }
+.shop-card__logo {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: #fff; display: grid; place-items: center;
+  font-weight: 800; color: var(--primary); font-size: 18px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.shop-card__body { flex: 1; }
+.shop-card__name { font-weight: 700; font-size: 15px; }
+.shop-card__meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.shop-card__arrow { color: var(--primary); font-size: 18px; }
+
+/* ===== TAVSIF ===== */
+.product-desc { margin-bottom: 24px; }
+.product-desc h3 {
+  font-size: 17px; font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.product-desc p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+/* ===== XUSUSIYATLAR ===== */
+.product-specs h3 {
+  font-size: 17px; font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+#specsTable { width: 100%; border-collapse: collapse; }
+#specsTable tr { border-bottom: 1px solid var(--border); }
+#specsTable td { padding: 10px 0; font-size: 14px; }
+#specsTable td:first-child { color: var(--muted); width: 40%; }
+#specsTable td:last-child { font-weight: 600; }
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.modal[hidden] { display: none; }
+.modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(15, 23, 42, .5);
+  backdrop-filter: blur(4px);
+}
+.modal__box {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 420px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.modal__close {
+  position: absolute; top: 14px; right: 14px;
+  background: none; border: none;
+  font-size: 18px; cursor: pointer;
+  color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px;
+}
+.modal__close:hover { background: var(--bg-soft); }
+.modal__box h3 { font-size: 20px; margin-bottom: 4px; }
+.modal__shop { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.modal__actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.modal__actions .btn { width: 100%; }
+.modal__note {
+  font-size: 12px; color: var(--muted);
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .product-page {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .product-gallery__main { font-size: 80px; }
+  .product-info__price { font-size: 26px; }
+}

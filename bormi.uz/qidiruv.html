@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qidiruv natijalari — BorMi.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/qidiruv.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER (bosh sahifadagi bilan bir xil) -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </nav>
+      <div class="header__actions">
+        <a href="sevimlilar.html" class="icon-btn" title="Sevimlilar">♡</a>
+        <a href="kirish.html" class="btn btn--ghost">Kirish</a>
+        <a href="royxatdan-otish.html" class="btn btn--primary">Ro'yxatdan o'tish</a>
+        <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- QIDIRUV PANKASI -->
+  <div class="searchbar">
+    <div class="container">
+      <form class="search search--compact" id="searchForm" action="qidiruv.html" method="get">
+        <input
+          type="search"
+          name="q"
+          id="searchInput"
+          class="search__input"
+          placeholder="Mahsulot qidirish..."
+          autocomplete="off"
+        >
+        <button type="submit" class="search__btn">Qidirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ASOSIY QISM -->
+  <main class="container results">
+    <div class="results__head">
+      <h1 class="results__title" id="resultsTitle">Qidiruv natijalari</h1>
+      <p class="results__count" id="resultsCount"></p>
+    </div>
+
+    <div class="results__layout">
+
+      <!-- FILTRLAR (chap panel) -->
+      <aside class="filters" id="filters">
+        <div class="filters__head">
+          <h2>Filtrlar</h2>
+          <button class="filters__reset" id="resetFilters">Tozalash</button>
+        </div>
+
+        <!-- Kategoriya -->
+        <div class="filter">
+          <h3>Kategoriya</h3>
+          <div id="filterKategoriya" class="filter__options"></div>
+        </div>
+
+        <!-- Narx -->
+        <div class="filter">
+          <h3>Narx (so'm)</h3>
+          <div class="filter__price">
+            <input type="number" id="minNarx" placeholder="Dan" min="0">
+            <span>—</span>
+            <input type="number" id="maxNarx" placeholder="Gacha" min="0">
+          </div>
+          <button class="btn btn--primary filter__apply" id="applyNarx">Qo'llash</button>
+        </div>
+
+        <!-- Shahar -->
+        <div class="filter">
+          <h3>Shahar</h3>
+          <div id="filterShahar" class="filter__options"></div>
+        </div>
+      </aside>
+
+      <!-- NATIJALAR -->
+      <section class="results__main">
+        <div class="results__toolbar">
+          <button class="filters__toggle" id="filtersToggle">☰ Filtrlar</button>
+          <div class="sort">
+            <label for="sortSelect">Saralash:</label>
+            <select id="sortSelect">
+              <option value="relevance">Tegishlilik</option>
+              <option value="narx-asc">Narx: arzondan qimmatga</option>
+              <option value="narx-desc">Narx: qimmatdan arzonga</option>
+              <option value="yangi">Yangilari birinchi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products" id="resultsGrid"></div>
+
+        <!-- BO'SH HOLAT -->
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__icon">🔍</div>
+          <h3>Hech narsa topilmadi</h3>
+          <p>Boshqa so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+          <button class="btn btn--primary" id="emptyReset">Filtrlarni tozalash</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">BorMi<span class="logo__dot">.uz</span></span>
+        </a>
+        <p class="footer__desc">O'zbekistondagi do'konlarda kerakli mahsulot qayerda borligini bitta joydan toping.</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <a href="kategoriyalar.html">Kategoriyalar</a>
+        <a href="dokonlar.html">Do'konlar</a>
+        <a href="sotuvchi.html">Sotuvchi bo'lish</a>
+      </div>
+      <div>
+        <h4>Ma'lumot</h4>
+        <a href="biz-haqimizda.html">Biz haqimizda</a>
+        <a href="faq.html">FAQ</a>
+        <a href="boglanish.html">Bog'lanish</a>
+      </div>
+      <div>
+        <h4>Huquqiy</h4>
+        <a href="maxfiylik.html">Maxfiylik siyosati</a>
+        <a href="shartlar.html">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 BorMi.uz — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/qidiruv.js"></script>
+</body>
+</html>
